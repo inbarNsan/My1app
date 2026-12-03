@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class SecondActivity extends AppCompatActivity {
     View LL2;
     ImageView iv;
-    TextView tn, tb, stat, show;
+    TextView tn, tb, stat;
     Switch col;
     ImageButton moveB;
     Intent intent;
@@ -31,7 +31,6 @@ public class SecondActivity extends AppCompatActivity {
         tb = findViewById(R.id.tb);
         stat = findViewById(R.id.textView5);
         col = findViewById(R.id.switch2);
-        show = findViewById(R.id.textView6);
         moveB = findViewById(R.id.moveB);
 
         intent = getIntent();
@@ -52,16 +51,18 @@ public class SecondActivity extends AppCompatActivity {
             iv.setImageDrawable(getDrawable(R.drawable.cat2));
         }
 
-        if (dark == true) {
+        if (dark) {
             LL2.setBackgroundColor(Color.parseColor("#354A54"));
             tn.setTextColor(Color.WHITE);
             tb.setTextColor(Color.WHITE);
             stat.setTextColor(Color.WHITE);
+            col.setTextColor(Color.WHITE);
         } else {
             LL2.setBackgroundColor(Color.WHITE);
             tn.setTextColor(Color.BLACK);
             tb.setTextColor(Color.BLACK);
             stat.setTextColor(Color.BLACK);
+            col.setTextColor(Color.BLACK);
         }
 
         if (style != null) {
@@ -72,21 +73,23 @@ public class SecondActivity extends AppCompatActivity {
                 tn.setTypeface(null, Typeface.ITALIC);
                 tb.setTypeface(null, Typeface.ITALIC);
             } else {
-                tn.setTextColor(Color.parseColor("#E91E63"));
-                tb.setTextColor(Color.parseColor("#009688"));
+                // High-contrast colors tailored for both Dark & Light themes
+                tn.setTextColor(dark ? Color.parseColor("#F472B6") : Color.parseColor("#C2185B"));
+                tb.setTextColor(dark ? Color.parseColor("#2DD4BF") : Color.parseColor("#00695C"));
             }
         }
+
         col.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 if (col.isChecked()) {
                     col.setText("On ");
                     stat.setText("Available");
-                    stat.setTextColor(Color.GREEN);
+                    stat.setTextColor(dark ? Color.parseColor("#4ADE80") : Color.parseColor("#15803D"));
                 } else {
                     col.setText("Off ");
                     stat.setText("Busy");
-                    stat.setTextColor(Color.RED);
+                    stat.setTextColor(dark ? Color.parseColor("#F87171") : Color.parseColor("#B91C1C"));
                 }
             }
         });
